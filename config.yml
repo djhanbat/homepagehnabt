@@ -1,0 +1,202 @@
+# ▼ 아래 repo 값을 '내GitHub아이디/저장소이름' 으로 바꿔 주세요 (예: hanbat-youth/hanbat-site)
+backend:
+  name: github
+  repo: YOUR_GITHUB_ID/YOUR_REPO
+  branch: main
+locale: ko
+media_folder: images
+public_folder: /images
+collections:
+- name: site
+  label: 홈페이지
+  files:
+  - name: site
+    label: 홈페이지 내용
+    file: content/site.json
+    format: json
+    fields:
+    - label: 로고 이미지
+      name: logo
+      widget: image
+      required: false
+    - label: 첫 화면
+      name: hero
+      widget: object
+      fields:
+      - label: 작은 인사말
+        name: kicker
+        widget: string
+      - label: 큰 제목
+        name: title
+        widget: string
+      - label: 설명
+        name: sub
+        widget: text
+    - label: 소개
+      name: about
+      widget: object
+      fields:
+      - label: 제목
+        name: title
+        widget: string
+      - label: 본문 (줄을 바꾸면 문단이 나뉩니다)
+        name: text
+        widget: text
+    - label: 연혁
+      name: timeline
+      widget: list
+      fields:
+      - label: 날짜
+        name: date
+        widget: string
+      - label: 내용
+        name: text
+        widget: string
+    - label: 활동 카드 (첫 번째 카드에는 상담 신청 버튼이 붙습니다)
+      name: activities
+      widget: list
+      fields:
+      - label: 제목
+        name: title
+        widget: string
+      - label: 내용
+        name: text
+        widget: text
+    - label: 연대 활동
+      name: solidarity
+      widget: list
+      field:
+        label: 이름
+        name: item
+        widget: string
+    - label: 교육·강연·인터뷰 안내
+      name: lecture
+      widget: object
+      fields:
+      - label: 안내글
+        name: text
+        widget: text
+      - label: 단체 이메일
+        name: groupEmail
+        widget: string
+      - label: 담당자 이메일
+        name: managerEmail
+        widget: string
+      - label: 전화번호
+        name: phone
+        widget: string
+      - label: 안내 문구
+        name: note
+        widget: text
+    - label: 공지사항 (새 글은 맨 위에 추가됩니다)
+      name: notices
+      widget: list
+      fields:
+      - label: 날짜
+        name: date
+        widget: string
+      - label: 제목
+        name: title
+        widget: string
+      - label: 내용
+        name: body
+        widget: text
+      add_to_top: true
+      required: false
+    - label: 회원 가입
+      name: members
+      widget: object
+      fields:
+      - label: 안내글
+        name: text
+        widget: text
+      - label: 회원 종류
+        name: types
+        widget: list
+        fields:
+        - label: 이름
+          name: title
+          widget: string
+        - label: 설명
+          name: text
+          widget: text
+      - label: 소식 받기 안내
+        name: newsText
+        widget: text
+    - label: 후원
+      name: donate
+      widget: object
+      fields:
+      - label: 제목
+        name: title
+        widget: string
+      - label: 안내글
+        name: text
+        widget: text
+      - label: 은행
+        name: bank
+        widget: string
+      - label: 계좌번호
+        name: account
+        widget: string
+      - label: 예금주
+        name: holder
+        widget: string
+      - label: 정기후원 안내
+        name: regularNote
+        widget: text
+      - label: 정기후원 주소 (https://로 시작)
+        name: regularUrl
+        widget: string
+    - label: 투명성
+      name: open
+      widget: object
+      fields:
+      - label: 항목
+        name: items
+        widget: list
+        fields:
+        - label: 제목
+          name: title
+          widget: string
+        - label: 설명
+          name: text
+          widget: text
+        - label: 링크 (있으면 제목에 연결됩니다)
+          name: url
+          widget: string
+          required: false
+      - label: 공식 SNS
+        name: sns
+        widget: list
+        fields:
+        - label: 이름
+          name: name
+          widget: string
+        - label: 주소 (https://로 시작)
+          name: url
+          widget: string
+          required: false
+        required: false
+    - label: 연락처·사무실
+      name: contact
+      widget: object
+      fields:
+      - label: 안내글
+        name: text
+        widget: text
+      - label: 이메일
+        name: email
+        widget: string
+      - label: 전화번호
+        name: phone
+        widget: string
+      - label: 전화 메모
+        name: phoneNote
+        widget: string
+      - label: 사무실 주소
+        name: office
+        widget: string
+      - label: 활동가 상주 시간
+        name: hours
+        widget: text
